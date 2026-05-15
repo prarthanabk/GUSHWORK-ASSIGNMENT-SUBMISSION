@@ -1,0 +1,760 @@
+/* 
+========================================
+GUSHWORK FRONTEND ASSESSMENT
+
+Note:
+This assignment had multiple possible interpretations in terms of layout behavior, sticky interactions, modal handling, and carousel functionality. I implemented the solution based on my understanding of the Figma design and instructions while trying to stay as accurate and responsive as possible within the given timeline.
+
+I focused on creating a clean vanilla HTML, CSS, and JavaScript implementation with responsive layouts, interactive modals, hover zoom effects, and smooth UI interactions.
+
+Some areas may still have room for refinement, and I would be happy to improve or extend the implementation further with additional guidance or time.
+
+Features Implemented:
+- Responsive multi-layout sections
+- Sticky header animation
+- Modal popup interactions
+- Quote slide-up interaction
+- Image hover zoom preview
+- Smooth hover transitions
+- Horizontal blueprint layout
+- Vanilla HTML, CSS & JavaScript only
+
+========================================
+*/
+
+
+
+body{
+  margin:0;
+  padding:0;
+  
+  font-family:Arial, sans-serif;
+   margin:0;
+  padding:0;
+  background:#3f3f3f;
+  overflow-x:auto;
+}
+
+/* STICKY HEADER */
+.sticky-header{
+  position:fixed;
+  top:-120px;
+  left:0;
+  width:100%;
+  z-index:10000;
+  transition:0.4s ease;
+  background:#fff;
+  box-shadow:0 2px 10px rgba(0,0,0,0.15);
+}
+
+
+.sticky-header img{
+  width:100%;
+  display:block;
+}
+
+/* ACTIVE HEADER */
+.sticky-header.show{
+  top:0;
+}
+
+
+
+
+/* GLOBAL IMAGE RESET */
+img{
+  display:block;
+  margin:0;
+  padding:0;
+  border:none;
+  max-width:100%;
+  
+}
+
+/* MAIN WRAPPER */
+.container{
+  max-width:1240px;
+  margin:100px;
+}
+
+/* HORIZONTAL BLUEPRINT LAYOUT */
+.columns{
+  display:flex;
+  gap:40px;
+  align-items:flex-start;
+  overflow-x:auto;
+  overflow-y:hidden;
+  width:max-content;
+  padding:20px;
+  box-sizing:border-box;
+  scroll-behavior:smooth;
+}
+
+/* CUSTOM SCROLLBAR */
+.columns::-webkit-scrollbar{
+  height:8px;
+}
+
+.columns::-webkit-scrollbar-thumb{
+  background:#888;
+  border-radius:20px;
+}
+
+.columns::-webkit-scrollbar-track{
+  background:#ddd;
+}
+
+/* EACH SECTION */
+.col{
+  width:600px;
+  flex-shrink:0;
+}
+
+/* TOP YELLOW NOTES */
+.top-section{
+  display:flex;
+  gap:10px;
+  margin-bottom:0;
+}
+
+/* EMPTY RESERVED TOP SPACE */
+.empty-top{
+  height:120px;
+  width:100%;
+}
+
+/* YELLOW NOTE IMAGE */
+.top-img{
+  width:295px;
+  height:120px;
+  object-fit:cover;
+  border-radius:4px;
+}
+
+/* MAIN IMAGE STACK */
+.main-sections{
+  width:100%;
+}
+
+/* ALL SECTION IMAGES */
+.main-sections img{
+  width:100%;
+  display:block;
+  margin:0;
+  padding:0;
+}
+
+/* REMOVE MICRO WHITE GAPS */
+.main-sections img + img{
+  margin-top:-4px;
+}
+
+.section1 .top-section{
+  display:flex;
+  gap:10px;
+  margin-bottom:0;
+}
+
+.section1 .top-img{
+  width:295px;
+  height:120px;
+  object-fit:cover;
+}
+
+/* remove unwanted white line gaps */
+.section1 .main-sections img + img{
+  margin-top:-4px;
+}
+
+/* HIDDEN INITIALLY EXPERIMENTING*/
+
+.quote-open-section{
+  display:none;
+  width:100%;
+  margin-top:40px;
+  animation:slideOpen 0.4s ease;
+}
+
+.quote-open-section img{
+  width:100%;
+  display:block;
+}
+
+/* OPEN EFFECT */
+@keyframes slideOpen{
+
+  from{
+    opacity:0;
+    transform:translateY(40px);
+  }
+
+  to{
+    opacity:1;
+    transform:translateY(0);
+  }
+}
+
+/* SECTION 2 */
+.section2{
+  width:1240px;
+ /*top:930px;*/
+}
+
+/* KEEP IMAGES RESPONSIVE */
+.section2 img{
+  max-width:100%;
+  height:auto;
+  object-fit:cover;
+}
+.section2-content{
+  position:relative;
+}
+/* SECTION 2 BUTTONS */
+.section2 .overlay-download2{
+  position:absolute;
+  bottom:28px;
+  left:450px;
+  width:220px;
+  height:80px;
+  z-index:9999;
+  opacity:0;
+  border:none;
+  cursor:pointer;
+}
+
+.section2 .overlay-quote2{
+  position:absolute;
+  bottom:28px;
+  left:550px;
+  width:230px;
+  height:150px;
+  z-index:9999;
+  opacity:0;
+  border:none;
+  cursor:pointer;
+}
+
+
+
+
+
+.section3{
+  width:1040px;
+}
+
+/* responsive images */
+.section3 .main-sections img{
+  width:100%;
+  display:block;
+}
+
+/* remove image gaps */
+.section3 .main-sections img + img{
+  margin-top:-4px;
+}
+
+.section3-content{
+  position:relative;
+}
+
+/* SECTION 2 BUTTONS */
+
+.section3 .overlay-download3{
+  position:absolute;
+  bottom:28px;
+  left:450px;
+  width:220px;
+  height:80px;
+  z-index:9999;
+  opacity:0;
+  border:none;
+  cursor:pointer;
+}
+
+.section3 .overlay-quote3{
+  position:absolute;
+  bottom:28px;
+  left:500px;
+  width:230px;
+  height:150px;
+  z-index:9999;
+  opacity:0;
+  border:none;
+  cursor:pointer;
+
+}
+
+.section4{
+  width:960px;
+}
+
+/* top yellow instruction */
+.section4 .top-section{
+  margin-bottom:20px;
+}
+
+.section4 .top-img-single{
+  width:290px;
+  height:auto;
+  display:block;
+}
+
+/* main images */
+.section4 .main-sections img{
+  width:100%;
+  display:block;
+}
+
+/* remove unwanted image gaps */
+.section4 .main-sections img + img{
+  margin-top:-4px;
+}
+
+.section4-content{
+  position:relative;
+}
+
+/* SECTION 4 BUTTONS */
+.section4 .overlay-download4{
+  position:absolute;
+  bottom:28px;
+  left:450px;
+  width:220px;
+  height:130px;
+  z-index:9999;
+  opacity:0;
+  border:none;
+  cursor:pointer;
+}
+
+.section4 .overlay-quote4{
+  position:absolute;
+  bottom:28px;
+  left:410px;
+  width:230px;
+  height:150px;
+  z-index:9999;
+  opacity:0;
+  border:none;
+  cursor:pointer;
+
+}
+
+.section5{
+  width:704px;
+}
+
+/* yellow note */
+.section5 .top-section{
+  margin-bottom:20px;
+}
+
+.section5 .top-img-single{
+  width:335px;
+  height:auto;
+  display:block;
+}
+
+/* main content */
+.section5 .main-sections img{
+  width:100%;
+  display:block;
+}
+
+/* remove tiny white gaps */
+.section5 .main-sections img + img{
+  margin-top:-4px;
+}
+
+.section5-content{
+  position:relative;
+}
+
+/* SECTION 2 BUTTONS */
+
+.section5 .overlay-download5{
+
+  position:absolute;
+  bottom:28px;
+  left:200px;
+  width:220px;
+  height:130px;
+  z-index:9999;
+  opacity:0;
+  border:none;
+  cursor:pointer;
+}
+
+.section5 .overlay-quote5{
+  position:absolute;
+  bottom:28px;
+  left:300px;
+  width:230px;
+  height:150px;
+  z-index:9999;
+  opacity:0;
+  border:none;
+  cursor:pointer;
+
+}
+
+
+
+.section6{
+  width:328px;
+}
+
+/* mobile yellow INSTRUCTIONS */
+.section6 .top-section{
+  margin-bottom:20px;
+}
+
+.section6 .top-img-mobile{
+  width:270px;
+  height:auto;
+  display:block;
+}
+
+/* mobile images */
+.section6 .main-sections img{
+  width:100%;
+  display:block;
+}
+
+/* remove white gaps */
+.section6 .main-sections img + img{
+  margin-top:-4px;
+}
+
+.section6-content{
+  position:relative;
+}
+
+/* SECTION 2 BUTTONS */
+
+.section6 .overlay-download6{
+
+  position:absolute;
+  bottom:28px;
+  left:30px;
+  width:220px;
+  height:130px;
+  z-index:9999;
+  opacity:0;
+  border:none;
+  cursor:pointer;
+}
+
+.section6 .overlay-quote6{
+  position:absolute;
+  bottom:28px;
+  left:80px;
+  width:230px;
+  height:150px;
+  z-index:9999;
+  opacity:0;
+  border:none;
+  cursor:pointer;
+}
+
+
+
+
+/* SECTION 8 CUSTOM GAP */
+.section8 .main-sections img:nth-child(2){
+  margin-top:195px;
+}
+.section8{
+  width:328px;
+}
+
+.section8 .main-sections img{
+  width:100%;
+  display:block;
+}
+/* SECTION 9 EXAMPLE */
+.section9 .main-sections img:nth-child(3){
+  margin-top:20px;
+}
+
+
+
+
+/* SECTION 8 WORKING */
+.section11-content{
+  position:relative;
+}
+
+/* SECTION 2 BUTTONS */
+
+.section11 .overlay-download11{
+
+  position:absolute;
+  bottom:28px;
+  left:100px;
+  width:220px;
+  height:130px;
+  z-index:9999;
+  opacity:0;
+  border:none;
+  cursor:pointer;
+}
+
+.section11 .overlay-quote11{
+  position:absolute;
+  bottom:28px;
+  left:160px;
+  width:230px;
+  height:150px;
+  z-index:9999;
+  opacity:0;
+  border:none;
+  cursor:pointer;
+}
+
+
+.section12-content{
+  position:relative;
+}
+
+/* SECTION 2 BUTTONS */
+
+.section12 .overlay-download12{
+  position:absolute;
+  bottom:28px;
+  left:100px;
+  width:220px;
+  height:130px;
+  z-index:9999;
+  opacity:0;
+  border:none;
+  cursor:pointer;
+}
+
+.section12 .overlay-quote12{
+
+  position:absolute;
+  bottom:28px;
+  left:160px;
+  width:230px;
+  height:150px;
+  z-index:9999;
+  opacity:0;
+  border:none;
+  cursor:pointer;
+
+}
+
+
+
+
+/* BUTTONS */
+
+.download-btn,
+.quote-btn{
+
+  position:absolute;
+  z-index:20;
+  padding:10px 18px;
+  border:none;
+  border-radius:6px;
+  background:#2f3ea8;
+  color:white;
+  cursor:pointer;
+  font-size:14px;
+
+}
+
+
+
+/* SECTION RELATIVE */
+
+.section1-content{
+
+  position:relative;
+}
+
+
+/* MODAL OVERLAY */
+.modal-overlay{
+  position:fixed;
+  inset:0;
+  background:rgba(0,0,0,0.55);
+  backdrop-filter:blur(6px);
+  display:none;
+  justify-content:center;
+  align-items:center;
+  z-index:9999;
+}
+
+
+/* MODAL BOX */
+
+.modal-box{
+  position:relative;
+  width:90%;
+  max-width:1200px;
+}
+
+
+/* MODAL IMAGE */
+
+.modal-box img{
+  width:100%;
+  display:block;
+  border-radius:10px;
+}
+
+
+/* CLOSE BUTTON */
+
+.close-btn{
+  position:absolute;
+  top:10px;
+  right:15px;
+  color:white;
+  font-size:30px;
+  cursor:pointer;
+  font-weight:bold;
+}
+
+.download-btn,
+.quote-btn{
+  z-index:999;
+}
+
+/* IMAGE WRAPPER */
+.image-wrapper{
+  position:relative;
+}
+
+
+/* DOWNLOAD BUTTON */
+.overlay-download{
+  position:absolute;
+  bottom:28px;
+  left:180px;
+  width:220px;
+  height:50px;
+  z-index:9999;
+  background:red;
+  opacity:0;
+  border:none;
+  cursor:pointer;
+}
+
+
+/* QUOTE BUTTON */
+.overlay-quote{
+  position:absolute;
+  bottom:28px;
+  left:170px;
+  width:230px;
+  height:50px;
+  z-index:9999;
+  background:blue;
+  opacity:0;
+  border:none;
+  cursor:pointer;
+}
+
+
+/* OPEN UP MODAL */
+
+#quoteModal{
+  align-items:flex-end;
+  padding-bottom:0;
+}
+
+
+#quoteModal .modal-box{
+  width:90%;
+  max-width:1200px;
+  transform:translateY(100%);
+  transition:0.5s ease;
+}
+
+
+/* ACTIVE OPEN EFFECT */
+
+#quoteModal.open-up{
+  display:flex;
+}
+
+
+#quoteModal.open-up .modal-box{
+  transform:translateY(0);
+}
+
+
+/* ZOOM CONTAINER */
+
+.zoom-container{
+  position:relative;
+  overflow:hidden;
+}
+
+
+/* IMAGE */
+
+.zoom-image{
+  width:100%;
+  transition:transform 0.3s ease;
+  cursor:zoom-in;
+}
+
+
+/* HOVER ZOOM */
+
+.zoom-container:hover .zoom-image{
+  transform:scale(1.08);
+}
+
+
+/* PREVIEW BOX */
+.zoom-preview{
+  position:absolute;
+  top:30px;
+  right:30px;
+  width:380px;
+  height:380px;
+  border:3px solid white;
+  background-repeat:no-repeat;
+  background-size:250%;
+  display:none;
+  z-index:9999;
+  border-radius:14px;
+  box-shadow:0 20px 40px rgba(0,0,0,0.45);
+
+}
+
+/* SHOW PREVIEW */
+
+.zoom-container:hover .zoom-image{
+  transform:scale(1.15);
+  filter:brightness(1.05);
+}
+
+
+
+/* RESPONSIVE STARTER */
+@media screen and (max-width:768px){
+
+  .columns{
+    gap:20px;
+    padding:10px;
+  }
+
+  .col{
+    width:90vw;
+  }
+
+  .top-img{
+    width:calc(45vw - 10px);
+    height:auto;
+  }
+
+  .empty-top{
+    height:80px;
+  }
+}
